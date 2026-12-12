@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Housing &amp; KYK Policy Explorer: Tashkent vs. Turkish University Cities</title>
+  <meta name="description" content="Comparative data explorer on public student dormitory coverage, rent-to-wage pressure, and PBSA scaling across Tashkent, Istanbul, Ankara, Izmir, and Eskişehir by Amirbek Raxmatillayev.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-lockup">
+        <a href="#top" class="brand-title">Student Housing &amp; KYK Explorer</a>
+        <span class="brand-byline">Amirbek Raxmatillayev · Dec 2026</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary sections">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#city-charts">City Comparison</a>
+        <a href="#simulator">Policy Simulator</a>
+        <a href="#sources">Sources &amp; Limits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero-band">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="dateline">Tashkent, Uzbekistan · Comparative Urban Economics Note</p>
+            <h1>Tashkent vs. Turkish University Cities: Student Dormitories, Rent Pressure, and the KYK Model</h1>
+            <p class="hero-lead">
+              Tashkent enrolls 579,000 university students across 98 institutions, yet a median 1-room flat costs $400 a month: equal to a full entry-level graduate salary and more in dollar terms than Izmir, Ankara, or Eskişehir. This explorer compares Uzbekistan's public dormitory stock against Türkiye's Kredi ve Yurtlar Genel Müdürlüğü (KYK) system across five cities and models what happens as Tashkent adds public and private PBSA beds.
+            </p>
+            <div class="hero-actions" aria-label="Project outputs">
+              <a class="action-link action-link--primary" href="./Tashkent_Turkiye_Student_Housing_Brief.pdf">
+                <span class="action-label">2-Page Policy Brief</span>
+                <span class="action-meta">A4 PDF · Verified charts &amp; sources</span>
+              </a>
+              <a class="action-link" href="#simulator">
+                <span class="action-label">Tashkent Policy Simulator</span>
+                <span class="action-meta">Model KYK &amp; PBSA scenarios</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-artwork">
+            <img
+              src="./assets/hero_banner.png"
+              alt="Editorial architectural illustration linking Tashkent university courtyards on the left with gridded modern student residence blocks and Anatolian hillside silhouettes on the right."
+              width="1344"
+              height="756"
+              fetchpriority="high"
+            >
+            <figcaption>
+              Comparative scope: Tashkent (Uzbekistan) benchmarked against Istanbul, Ankara, Izmir, and Eskişehir (Türkiye). FX basis: 12,148 UZS/USD and 51.15 TRY/USD (mid-Dec 2026).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="kpi-band" aria-labelledby="benchmarks-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="benchmarks-heading">National and City Benchmarks at a Glance</h2>
+          <p class="section-sub">
+            All coverage ratios exclude open and distance students (AÖF, AUZEF, sirtqi) so city denominators reflect physical campus demand.
+          </p>
+        </div>
+        <div id="kpi-strip" class="kpi-strip" aria-live="polite">
+          <p class="loading-note">Loading verified housing indicators...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="city-charts" class="workspace-band" aria-labelledby="charts-heading">
+      <div class="shell">
+        <div class="workspace-header">
+          <div>
+            <h2 id="charts-heading">Five-City Comparison</h2>
+            <p class="section-sub">
+              Switch views to inspect public dormitory capacity, private monthly rents in USD, and rent-to-entry-wage pressure.
+            </p>
+          </div>
+          <div class="metric-tabs" role="tablist" aria-label="Comparison chart metric">
+            <button type="button" role="tab" class="tab-btn is-active" data-metric="coverage" aria-selected="true">
+              Dorm Coverage (%)
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-metric="rent_usd" aria-selected="false">
+              Monthly Rent (USD)
+            </button>
+            <button type="button" role="tab" class="tab-btn" data-metric="burden_pct" aria-selected="false">
+              Rent / Entry Wage (%)
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-layout">
+          <div class="chart-stage">
+            <div class="chart-meta-bar">
+              <h3 id="chart-title" class="chart-title">Public Dormitory Coverage (% of Campus Students)</h3>
+              <p id="chart-caption" class="chart-caption"></p>
+            </div>
+            <div class="chart-frame" id="main-chart-container">
+              <canvas id="cityComparisonChart" aria-label="Five-city student housing chart" role="img"></canvas>
+              <div id="svg-chart-fallback" class="svg-fallback" hidden></div>
+            </div>
+            <p id="chart-footnote" class="chart-footnote"></p>
+          </div>
+
+          <aside class="insight-column" aria-labelledby="key-findings-heading">
+            <h3 id="key-findings-heading">What the Numbers Show</h3>
+            <div id="dynamic-finding" class="finding-block" aria-live="polite"></div>
+            <dl class="comparison-notes">
+              <div>
+                <dt>Why open education matters</dt>
+                <dd>
+                  Eskişehir lists over 1.4 million total enrollees because of Anadolu University's AÖF distance faculty, but only ~67,500 attend campus face-to-face. Istanbul's AUZEF similarly adds 205,516 distance learners, while Tashkent's 579,000 includes extramural (sirtqi) and evening cohorts.
+                </dd>
+              </div>
+              <div>
+                <dt>Subsidy gap in practice</dt>
+                <dd>
+                  KYK beds cost $15 to $24 a month in the matched 2025–2026 tariff (raised to ~$19–$31 in Sep 2026 for 2026–2027) and include a 245 TRY/day (~$144/month) meal allowance. Tashkent's state rent voucher equals 1 BHM (440,000 UZS or $36/month), covering 9.1% of a 1-room flat or 18.1% of a shared bed.
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="table-section">
+          <div class="table-header-row">
+            <h3>City Dataset Summary</h3>
+            <span class="table-legend">Values flagged <strong>Est.</strong> or <strong>Range</strong> carry full derivations in Sources below.</span>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Five-city dataset table">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">City</th>
+                  <th scope="col" class="num has-slot">Campus Stud.</th>
+                  <th scope="col" class="num has-slot">Dorm Beds</th>
+                  <th scope="col" class="num">Coverage</th>
+                  <th scope="col" class="num has-slot">1-Rm / 1+1</th>
+                  <th scope="col" class="num">Shared</th>
+                  <th scope="col" class="num">Entry Pay</th>
+                  <th scope="col" class="num">1-Rm / Pay</th>
+                  <th scope="col">Public Dorm Fee</th>
+                </tr>
+              </thead>
+              <tbody id="city-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="simulator-band" aria-labelledby="simulator-heading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="simulator-heading">Tashkent KYK &amp; PBSA Policy Simulator</h2>
+          <p class="section-sub">
+            Adjust public dormitory coverage, private Purpose-Built Student Accommodation (PBSA) supply, and a student's monthly budget to measure bed-deficit reduction and average cost relief across Tashkent's estimated 114,677 non-family full-time students.
+          </p>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Policy scenario presets">
+          <button type="button" class="preset-btn" data-preset="baseline">Current Baseline (18.6%)</button>
+          <button type="button" class="preset-btn" data-preset="kyk_national">Türkiye KYK National (24.6%)</button>
+          <button type="button" class="preset-btn is-selected" data-preset="hybrid_kyk_pbsa">KYK 24.6% + 15k PBSA</button>
+          <button type="button" class="preset-btn" data-preset="eskisehir_plus_pbsa">Eskişehir 26.0% + 25k PBSA</button>
+        </div>
+
+        <div class="simulator-grid">
+          <div class="controls-panel">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-coverage">Tashkent public dorm coverage target</label>
+                <output id="val-coverage" class="mono-val" for="slider-coverage">24.6%</output>
+              </div>
+              <input id="slider-coverage" type="range" min="18.6" max="35.0" step="0.2" value="24.6">
+              <div class="range-scale">
+                <span>18.6% today (52k beds)</span>
+                <span>24.6% KYK nat.</span>
+                <span>35.0%</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-pbsa">Private PBSA beds added (licensed / PPP)</label>
+                <output id="val-pbsa" class="mono-val" for="slider-pbsa">15,000 beds</output>
+              </div>
+              <input id="slider-pbsa" type="range" min="0" max="45000" step="1000" value="15000">
+              <div class="range-scale">
+                <span>0 beds</span>
+                <span>20,000 beds</span>
+                <span>45,000 beds</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-budget">Monthly student housing budget (USD)</label>
+                <output id="val-budget" class="mono-val" for="slider-budget">$160 / mo</output>
+              </div>
+              <input id="slider-budget" type="range" min="40" max="450" step="10" value="160">
+              <div class="range-scale">
+                <span>$40 (dorm tier)</span>
+                <span>$115 (PBSA)</span>
+                <span>$200 (shared)</span>
+                <span>$450</span>
+              </div>
+            </div>
+
+            <figure class="policy-illustration">
+              <img
+                src="./assets/policy_visual.png"
+                alt="Isometric architectural model of modular mid-rise student residences arranged around a central courtyard with a ground-floor study hall."
+                width="1210"
+                height="756"
+                loading="lazy"
+              >
+              <figcaption>
+                Fixed-price accounting model: state dorm at $25/mo, licensed PBSA at $115/mo (1.40M UZS), and shared private rental at $200/mo. No assumed private-rent price elasticity.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="results-panel" aria-live="polite">
+            <div class="sim-metrics-grid">
+              <div class="sim-metric">
+                <span class="sim-label">Unmet Bed Deficit</span>
+                <strong id="out-unmet" class="sim-value sim-value--ochre">30,871</strong>
+                <span id="out-unmet-delta" class="sim-sub">50.7% below 62,677 baseline</span>
+              </div>
+              <div class="sim-metric">
+                <span class="sim-label">New Public Beds Required</span>
+                <strong id="out-new-public" class="sim-value">16,806</strong>
+                <span id="out-total-managed" class="sim-sub">83,806 managed beds total</span>
+              </div>
+              <div class="sim-metric">
+                <span class="sim-label">Cohort Avg. Monthly Cost</span>
+                <strong id="out-avg-cost" class="sim-value sim-value--teal">$83.7</strong>
+                <span id="out-cost-delta" class="sim-sub">-$36.8/mo (-9.2 pp of entry pay)</span>
+              </div>
+              <div class="sim-metric">
+                <span class="sim-label">Non-Family Demand Covered</span>
+                <strong id="out-need-cov" class="sim-value">73.1%</strong>
+                <span id="out-annual-save" class="sim-sub">$368 saved per 10-month year</span>
+              </div>
+            </div>
+
+            <div class="sim-visual-box">
+              <div class="sim-visual-head">
+                <h3>Allocation of Tashkent's 114,677 Non-Family Full-Time Students</h3>
+                <span class="mono-tag" id="out-campus-cov">29.9% of all full-time students</span>
+              </div>
+              <div id="sim-bar-svg" class="sim-bar-wrap" role="img" aria-label="Simulated student housing allocation bar"></div>
+              <div class="sim-legend">
+                <span><i class="swatch swatch--petrol"></i> Public / PPP Dorms ($25/mo)</span>
+                <span><i class="swatch swatch--teal"></i> Licensed PBSA ($115/mo)</span>
+                <span><i class="swatch swatch--ochre"></i> Unmet Deficit → Private Rent ($200/mo)</span>
+              </div>
+            </div>
+
+            <div class="budget-check-box">
+              <h3>Student Budget Check (<span id="out-budget-echo">$160</span> / month)</h3>
+              <p id="out-budget-summary" class="budget-summary"></p>
+              <div id="out-tier-list" class="tier-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="sources-band" aria-labelledby="sources-heading">
+      <div class="shell">
+        <div class="sources-header">
+          <div>
+            <h2 id="sources-heading">Sources, Provenance, and Data Limitations</h2>
+            <p class="section-sub">
+              Every statistic cites an official statistical agency, ministry disclosure, or public real-estate benchmark. Estimates and ranges are tagged explicitly.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter sources">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Sources</button>
+            <button type="button" class="filter-btn" data-filter="uz" aria-pressed="false">Uzbekistan</button>
+            <button type="button" class="filter-btn" data-filter="tr" aria-pressed="false">Türkiye</button>
+          </div>
+        </div>
+
+        <div class="limitations-grid">
+          <article class="limit-item">
+            <h3>Open &amp; extramural denominators</h3>
+            <p>
+              Raw enrollment totals distort physical housing need because Eskişehir (Anadolu AÖF, 1.3M+), Istanbul (AUZEF, 205.5k), and Tashkent (sirtqi/kechki tracks) enroll hundreds of thousands of off-campus students. Campus-only estimates isolate physical demand.
+            </p>
+          </article>
+          <article class="limit-item">
+            <h3>Provincial KYK disclosure ranges</h3>
+            <p>
+              GSB publishes exact national KYK bed totals each year (~996k to 1.00M), whereas city totals for Istanbul (35k–59k range) and Ankara (27.7k district subset vs. 45.3k provincial total) come from separate ministerial briefings and local records.
+            </p>
+          </article>
+          <article class="limit-item">
+            <h3>Rent index &amp; wage comparability</h3>
+            <p>
+              Turkish 1+1 rents multiply Endeksa/BETAM late-2026 city TRY/m² averages by a standard 55 m² flat. Uzbekistan's statutory minimum wage ($112) acts mainly as an administrative floor, so Tashkent's wage ratio uses the $400 entry-level graduate midpoint instead.
+            </p>
+          </article>
+        </div>
+
+        <div id="sources-list" class="sources-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="footer-title">Student Housing &amp; KYK Policy Explorer</p>
+        <p class="footer-meta">
+          Built by Amirbek Raxmatillayev (Tashkent) · Reproducible Python pipeline (<code>scripts/analyze.py</code>) and static web explorer · December 2026.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="./data/housing_dataset.json">Dataset (JSON)</a>
+        <a href="./data/sources.md">Methodology (MD)</a>
+        <a href="./Tashkent_Turkiye_Student_Housing_Brief.pdf">2-Page Brief (PDF)</a>
+        <a href="https://github.com/rakhamir95/student-housing-kyk-explorer" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./data/dashboard_data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
