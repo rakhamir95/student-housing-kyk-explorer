@@ -628,8 +628,44 @@
     showToast("Exported student-housing-five-cities.csv");
   }
 
+  async function downloadJson() {
+    let text = "";
+    try {
+      const res = await fetch("./data/housing_dataset.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("Fetch failed");
+      text = await res.text();
+    } catch (_err) {
+      if (state.data) {
+        text = JSON.stringify(state.data, null, 2);
+      } else if (window.HOUSING_ANALYSIS) {
+        text = JSON.stringify(window.HOUSING_ANALYSIS, null, 2);
+      } else {
+        showToast("Could not download dataset");
+        return;
+      }
+    }
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json;charset=utf-8;" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "student-housing-dataset.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Downloaded student-housing-dataset.json");
+  }
+
+  function bindJsonDownloads() {
+    document.querySelectorAll("[data-download-json]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        downloadJson();
+      });
+    });
+  }
+
   function bindEvents() {
-    document.getElementById("export-csv-btn").addEventListener("click", exportCsv);
+    document.getElementById("export-csv-btn")?.addEventListener("click", exportCsv);
 
     document.querySelectorAll("#metric-segmented .segmented-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -700,6 +736,9 @@
   }
 
   async function init() {
+    bindJsonDownloads();
+    const isExplorer = Boolean(document.getElementById("kpi-row"));
+    if (!isExplorer) return;
     try {
       state.data = await loadData();
       renderKpis();
