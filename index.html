@@ -3,344 +3,377 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Housing &amp; KYK Policy Explorer: Tashkent vs. Turkish University Cities</title>
-  <meta name="description" content="Comparative data explorer on public student dormitory coverage, rent-to-wage pressure, and PBSA scaling across Tashkent, Istanbul, Ankara, Izmir, and Eskişehir by Amirbek Raxmatillayev.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>Tashkent vs. Turkish University Cities — Student Housing &amp; KYK Brief</title>
+  <meta name="description" content="Interactive companion to the 2-page policy brief comparing student dormitory coverage, private rent pressure, and PBSA scaling across Tashkent, Istanbul, Ankara, Izmir, and Eskişehir.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to report</a>
 
-  <header class="site-header">
-    <div class="shell header-inner">
-      <div class="brand-lockup">
-        <a href="#top" class="brand-title">Student Housing &amp; KYK Explorer</a>
-        <span class="brand-byline">Amirbek Raxmatillayev · Dec 2026</span>
-      </div>
-      <nav class="site-nav" aria-label="Primary sections">
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#city-charts">City Comparison</a>
-        <a href="#simulator">Policy Simulator</a>
-        <a href="#sources">Sources &amp; Limits</a>
+  <!-- Quiet single-project publication header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Return to top">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#171717"/>
+          <rect x="6" y="7" width="4.5" height="10" rx="1.2" fill="#fafafa"/>
+          <rect x="12.2" y="10.2" width="5.8" height="6.8" rx="1.2" fill="#e6ab7c"/>
+          <rect x="12.2" y="7" width="5.8" height="2" rx="0.9" fill="#5b8fa6"/>
+        </svg>
+        <span class="brand-title">Student housing &amp; KYK brief</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Report sections">
+        <a href="#comparison">Comparison</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#takeaways">Takeaways</a>
+        <a href="#sources">Sources</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-keycap-light" id="export-csv-btn">
+          <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+            <path d="M216 144v64a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-64" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="80 112 128 160 176 112" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="128" y1="40" x2="128" y2="160" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>CSV</span>
+        </button>
+        <a class="btn-keycap-dark" href="./Tashkent_Turkiye_Student_Housing_Brief.pdf" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+            <path d="M200 224H56a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8h96l56 56v128a8 8 0 0 1-8 8Z" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="152 32 152 88 208 88" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>2-page PDF</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero-band">
-      <div class="shell">
+    <!-- Compact Editorial Masthead + First-Fold KPIs -->
+    <section class="hero-section">
+      <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="dateline">Tashkent, Uzbekistan · Comparative Urban Economics Note</p>
-            <h1>Tashkent vs. Turkish University Cities: Student Dormitories, Rent Pressure, and the KYK Model</h1>
+            <h1>Tashkent vs. Turkish university cities: student dormitories and the KYK model</h1>
             <p class="hero-lead">
-              Tashkent enrolls 579,000 university students across 98 institutions, yet a median 1-room flat costs $400 a month: equal to a full entry-level graduate salary and more in dollar terms than Izmir, Ankara, or Eskişehir. This explorer compares Uzbekistan's public dormitory stock against Türkiye's Kredi ve Yurtlar Genel Müdürlüğü (KYK) system across five cities and models what happens as Tashkent adds public and private PBSA beds.
+              Tashkent enrolls 579,000 students across 98 institutions, yet a median 1-room flat costs $400 a month—equal to a full entry graduate paycheck and higher in dollars than Izmir, Ankara, or Eskişehir. This interactive note accompanies the 2-page policy brief, letting you compare all five cities and model public and PBSA bed expansion.
             </p>
-            <div class="hero-actions" aria-label="Project outputs">
-              <a class="action-link action-link--primary" href="./Tashkent_Turkiye_Student_Housing_Brief.pdf">
-                <span class="action-label">2-Page Policy Brief</span>
-                <span class="action-meta">A4 PDF · Verified charts &amp; sources</span>
+            <div class="hero-meta">
+              <img class="author-avatar" src="./assets/author_dither.png" alt="Author avatar" width="24" height="24">
+              <span><strong>Amirbek Raxmatillayev</strong> · Tashkent · December 2026</span>
+            </div>
+            <div class="hero-links">
+              <a class="link-primary" href="#simulator">
+                <span>Open policy simulator</span>
+                <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                  <polyline points="144 56 216 128 144 200" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
               </a>
-              <a class="action-link" href="#simulator">
-                <span class="action-label">Tashkent Policy Simulator</span>
-                <span class="action-meta">Model KYK &amp; PBSA scenarios</span>
-              </a>
+              <a class="link-quiet" href="./Tashkent_Turkiye_Student_Housing_Brief.pdf" target="_blank" rel="noopener noreferrer">Download 2-page A4 PDF</a>
             </div>
           </div>
 
-          <figure class="hero-artwork">
+          <figure class="hero-visual">
             <img
               src="./assets/hero_banner.png"
-              alt="Editorial architectural illustration linking Tashkent university courtyards on the left with gridded modern student residence blocks and Anatolian hillside silhouettes on the right."
+              alt="Comparative architectural illustration linking Tashkent university courtyards with Turkish student residence blocks and Anatolian hillsides."
               width="1344"
               height="756"
               fetchpriority="high"
             >
-            <figcaption>
-              Comparative scope: Tashkent (Uzbekistan) benchmarked against Istanbul, Ankara, Izmir, and Eskişehir (Türkiye). FX basis: 12,148 UZS/USD and 51.15 TRY/USD (mid-Dec 2026).
-            </figcaption>
+            <figcaption>FX basis: 12,148 UZS/USD and 51.15 TRY/USD (mid-December 2026). Open and distance cohorts excluded.</figcaption>
           </figure>
         </div>
+
+        <!-- Flat borderless 4-KPI strip visible inside first fold -->
+        <div class="kpi-strip" id="kpi-row" aria-live="polite"></div>
       </div>
     </section>
 
-    <section id="benchmarks" class="kpi-band" aria-labelledby="benchmarks-heading">
-      <div class="shell">
+    <!-- Section 1: Five-City Interactive Comparison -->
+    <section id="comparison" class="report-section">
+      <div class="container">
         <div class="section-head">
-          <h2 id="benchmarks-heading">National and City Benchmarks at a Glance</h2>
-          <p class="section-sub">
-            All coverage ratios exclude open and distance students (AÖF, AUZEF, sirtqi) so city denominators reflect physical campus demand.
-          </p>
-        </div>
-        <div id="kpi-strip" class="kpi-strip" aria-live="polite">
-          <p class="loading-note">Loading verified housing indicators...</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="city-charts" class="workspace-band" aria-labelledby="charts-heading">
-      <div class="shell">
-        <div class="workspace-header">
           <div>
-            <h2 id="charts-heading">Five-City Comparison</h2>
-            <p class="section-sub">
-              Switch views to inspect public dormitory capacity, private monthly rents in USD, and rent-to-entry-wage pressure.
-            </p>
+            <h2>Five-city comparison</h2>
+            <p class="section-sub">Switch metrics to compare dormitory supply, private rent levels, and entry-wage burden. Select any bar or table row for local figures and sources.</p>
           </div>
-          <div class="metric-tabs" role="tablist" aria-label="Comparison chart metric">
-            <button type="button" role="tab" class="tab-btn is-active" data-metric="coverage" aria-selected="true">
-              Dorm Coverage (%)
-            </button>
-            <button type="button" role="tab" class="tab-btn" data-metric="rent_usd" aria-selected="false">
-              Monthly Rent (USD)
-            </button>
-            <button type="button" role="tab" class="tab-btn" data-metric="burden_pct" aria-selected="false">
-              Rent / Entry Wage (%)
-            </button>
+          <div class="segmented" role="tablist" aria-label="Comparison metric" id="metric-segmented">
+            <span class="segmented-indicator" id="metric-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" class="segmented-btn is-active" data-metric="coverage" aria-selected="true">Coverage</button>
+            <button type="button" role="tab" class="segmented-btn" data-metric="rent_usd" aria-selected="false">Monthly rent</button>
+            <button type="button" role="tab" class="segmented-btn" data-metric="burden_pct" aria-selected="false">Rent / wage</button>
           </div>
         </div>
 
-        <div class="chart-layout">
-          <div class="chart-stage">
-            <div class="chart-meta-bar">
-              <h3 id="chart-title" class="chart-title">Public Dormitory Coverage (% of Campus Students)</h3>
-              <p id="chart-caption" class="chart-caption"></p>
+        <div class="comparison-grid">
+          <div class="surface-card chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 id="chart-title">Public dormitory coverage</h3>
+                <p class="card-meta" id="chart-subtitle">Share of face-to-face campus students</p>
+              </div>
             </div>
-            <div class="chart-frame" id="main-chart-container">
-              <canvas id="cityComparisonChart" aria-label="Five-city student housing chart" role="img"></canvas>
-              <div id="svg-chart-fallback" class="svg-fallback" hidden></div>
+            <div class="chart-wrap" id="chart-svg-wrap"></div>
+            <div class="chart-foot">
+              <div class="chart-legend" id="chart-legend"></div>
+              <span class="chart-note" id="chart-source-note">YÖK · GSB · stat.uz · MHOSI (2025–26)</span>
             </div>
-            <p id="chart-footnote" class="chart-footnote"></p>
           </div>
 
-          <aside class="insight-column" aria-labelledby="key-findings-heading">
-            <h3 id="key-findings-heading">What the Numbers Show</h3>
-            <div id="dynamic-finding" class="finding-block" aria-live="polite"></div>
-            <dl class="comparison-notes">
-              <div>
-                <dt>Why open education matters</dt>
-                <dd>
-                  Eskişehir lists over 1.4 million total enrollees because of Anadolu University's AÖF distance faculty, but only ~67,500 attend campus face-to-face. Istanbul's AUZEF similarly adds 205,516 distance learners, while Tashkent's 579,000 includes extramural (sirtqi) and evening cohorts.
-                </dd>
-              </div>
-              <div>
-                <dt>Subsidy gap in practice</dt>
-                <dd>
-                  KYK beds cost $15 to $24 a month in the matched 2025–2026 tariff (raised to ~$19–$31 in Sep 2026 for 2026–2027) and include a 245 TRY/day (~$144/month) meal allowance. Tashkent's state rent voucher equals 1 BHM (440,000 UZS or $36/month), covering 9.1% of a 1-room flat or 18.1% of a shared bed.
-                </dd>
-              </div>
-            </dl>
+          <aside class="insight-panel" aria-live="polite">
+            <div class="dynamic-finding" id="dynamic-finding"></div>
+            <div class="note-block">
+              <h4>Why open education matters</h4>
+              <p>Eskişehir lists 1.4M+ total enrollees due to Anadolu University's AÖF distance faculty, yet ~67,500 attend campus. Istanbul's AUZEF adds 205,516 distance learners, while Tashkent's 579,000 includes extramural (sirtqi) and evening cohorts.</p>
+            </div>
+            <div class="note-block">
+              <h4>Subsidy gap in practice</h4>
+              <p>KYK beds cost $15–$24/mo in 2025–26 (up to ~$31 in 2026–27) plus a 245 TRY/day (~$144/mo) meal credit. Tashkent's 1 BHM ($36/mo) rent voucher covers 9.1% of a 1-room flat.</p>
+            </div>
           </aside>
         </div>
 
+        <!-- Sortable Dataset Table + Inline Expandable City Detail Drawer -->
         <div class="table-section">
-          <div class="table-header-row">
-            <h3>City Dataset Summary</h3>
-            <span class="table-legend">Values flagged <strong>Est.</strong> or <strong>Range</strong> carry full derivations in Sources below.</span>
+          <div class="table-head">
+            <h3>Dataset summary</h3>
+            <span class="table-hint">Click a city to inspect local figures &amp; derivation</span>
           </div>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Five-city dataset table">
-            <table class="data-table">
+          <div class="table-scroll">
+            <table class="data-table" id="city-table">
               <thead>
                 <tr>
-                  <th scope="col">City</th>
-                  <th scope="col" class="num has-slot">Campus Stud.</th>
-                  <th scope="col" class="num has-slot">Dorm Beds</th>
-                  <th scope="col" class="num">Coverage</th>
-                  <th scope="col" class="num has-slot">1-Rm / 1+1</th>
-                  <th scope="col" class="num">Shared</th>
-                  <th scope="col" class="num">Entry Pay</th>
-                  <th scope="col" class="num">1-Rm / Pay</th>
-                  <th scope="col">Public Dorm Fee</th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="name">City</button></th>
+                  <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="campus_students">Campus stud.</button></th>
+                  <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="public_dorm_beds">Dorm beds</button></th>
+                  <th scope="col" class="num"><button type="button" class="sort-btn is-sorted" data-sort="dorm_coverage_pct">Coverage</button></th>
+                  <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="rent_1br_usd">1-room</button></th>
+                  <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="rent_shared_usd">Shared</button></th>
+                  <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="entry_wage_usd">Entry pay</button></th>
+                  <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="rent_1br_to_wage_pct">Rent / pay</button></th>
+                  <th scope="col" class="fee-col">Public dorm fee</th>
                 </tr>
               </thead>
               <tbody id="city-table-body"></tbody>
             </table>
           </div>
+          <div class="city-detail-strip" id="city-detail-strip" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <section id="simulator" class="simulator-band" aria-labelledby="simulator-heading">
-      <div class="shell">
+    <!-- Section 2: Tashkent KYK & PBSA Policy Simulator -->
+    <section id="simulator" class="report-section section-tinted">
+      <div class="container">
         <div class="section-head">
-          <h2 id="simulator-heading">Tashkent KYK &amp; PBSA Policy Simulator</h2>
-          <p class="section-sub">
-            Adjust public dormitory coverage, private Purpose-Built Student Accommodation (PBSA) supply, and a student's monthly budget to measure bed-deficit reduction and average cost relief across Tashkent's estimated 114,677 non-family full-time students.
-          </p>
+          <div>
+            <h2>Tashkent KYK &amp; PBSA scenario simulator</h2>
+            <p class="section-sub">Adjust public dormitory coverage, licensed private PBSA beds, and monthly student budget across Tashkent's estimated 114,677 non-family full-time students.</p>
+          </div>
+          <button type="button" class="inline-text-btn" id="sim-reset-btn">Reset to hybrid</button>
         </div>
 
-        <div class="preset-bar" role="group" aria-label="Policy scenario presets">
-          <button type="button" class="preset-btn" data-preset="baseline">Current Baseline (18.6%)</button>
-          <button type="button" class="preset-btn" data-preset="kyk_national">Türkiye KYK National (24.6%)</button>
-          <button type="button" class="preset-btn is-selected" data-preset="hybrid_kyk_pbsa">KYK 24.6% + 15k PBSA</button>
-          <button type="button" class="preset-btn" data-preset="eskisehir_plus_pbsa">Eskişehir 26.0% + 25k PBSA</button>
+        <div class="preset-row" role="group" aria-label="Policy scenario presets">
+          <button type="button" class="preset-chip" data-preset="baseline">Current baseline (18.6%)</button>
+          <button type="button" class="preset-chip" data-preset="kyk_national">KYK national (24.6%)</button>
+          <button type="button" class="preset-chip is-active" data-preset="hybrid_kyk_pbsa">KYK + 15k PBSA</button>
+          <button type="button" class="preset-chip" data-preset="eskisehir_plus_pbsa">Eskişehir + 25k PBSA</button>
         </div>
 
-        <div class="simulator-grid">
-          <div class="controls-panel">
-            <div class="control-group">
-              <div class="control-label-row">
-                <label for="slider-coverage">Tashkent public dorm coverage target</label>
-                <output id="val-coverage" class="mono-val" for="slider-coverage">24.6%</output>
-              </div>
-              <input id="slider-coverage" type="range" min="18.6" max="35.0" step="0.2" value="24.6">
-              <div class="range-scale">
-                <span>18.6% today (52k beds)</span>
-                <span>24.6% KYK nat.</span>
-                <span>35.0%</span>
+        <div class="sim-grid">
+          <div class="sim-controls-col">
+            <div class="surface-card surface-white">
+              <div class="slider-stack">
+                <div class="slider-field">
+                  <div class="slider-label-row">
+                    <label for="slider-coverage">Public dorm coverage target</label>
+                    <output id="val-coverage" class="slider-val" for="slider-coverage">24.6%</output>
+                  </div>
+                  <input id="slider-coverage" class="range-input" type="range" min="18.6" max="35.0" step="0.2" value="24.6">
+                  <div class="slider-ticks">
+                    <span>18.6% today</span>
+                    <span>24.6% KYK</span>
+                    <span>35.0%</span>
+                  </div>
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-label-row">
+                    <label for="slider-pbsa">Licensed PBSA beds added</label>
+                    <output id="val-pbsa" class="slider-val" for="slider-pbsa">15,000</output>
+                  </div>
+                  <input id="slider-pbsa" class="range-input" type="range" min="0" max="45000" step="1000" value="15000">
+                  <div class="slider-ticks">
+                    <span>0 beds</span>
+                    <span>22,500</span>
+                    <span>45,000</span>
+                  </div>
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-label-row">
+                    <label for="slider-budget">Student monthly budget</label>
+                    <output id="val-budget" class="slider-val" for="slider-budget">$160</output>
+                  </div>
+                  <input id="slider-budget" class="range-input" type="range" min="40" max="450" step="10" value="160">
+                  <div class="slider-ticks">
+                    <span>$40 dorm</span>
+                    <span>$115 PBSA</span>
+                    <span>$200 shared</span>
+                    <span>$450</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="control-group">
-              <div class="control-label-row">
-                <label for="slider-pbsa">Private PBSA beds added (licensed / PPP)</label>
-                <output id="val-pbsa" class="mono-val" for="slider-pbsa">15,000 beds</output>
-              </div>
-              <input id="slider-pbsa" type="range" min="0" max="45000" step="1000" value="15000">
-              <div class="range-scale">
-                <span>0 beds</span>
-                <span>20,000 beds</span>
-                <span>45,000 beds</span>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <div class="control-label-row">
-                <label for="slider-budget">Monthly student housing budget (USD)</label>
-                <output id="val-budget" class="mono-val" for="slider-budget">$160 / mo</output>
-              </div>
-              <input id="slider-budget" type="range" min="40" max="450" step="10" value="160">
-              <div class="range-scale">
-                <span>$40 (dorm tier)</span>
-                <span>$115 (PBSA)</span>
-                <span>$200 (shared)</span>
-                <span>$450</span>
-              </div>
-            </div>
-
-            <figure class="policy-illustration">
+            <figure class="model-card">
               <img
                 src="./assets/policy_visual.png"
-                alt="Isometric architectural model of modular mid-rise student residences arranged around a central courtyard with a ground-floor study hall."
+                alt="Isometric architectural model of modular mid-rise student residences around a shared courtyard."
                 width="1210"
                 height="756"
                 loading="lazy"
               >
-              <figcaption>
-                Fixed-price accounting model: state dorm at $25/mo, licensed PBSA at $115/mo (1.40M UZS), and shared private rental at $200/mo. No assumed private-rent price elasticity.
-              </figcaption>
+              <figcaption>Fixed-price accounting: $25 public dorm · $115 PBSA · $200 shared rental</figcaption>
             </figure>
           </div>
 
-          <div class="results-panel" aria-live="polite">
-            <div class="sim-metrics-grid">
-              <div class="sim-metric">
-                <span class="sim-label">Unmet Bed Deficit</span>
-                <strong id="out-unmet" class="sim-value sim-value--ochre">30,871</strong>
-                <span id="out-unmet-delta" class="sim-sub">50.7% below 62,677 baseline</span>
+          <div class="sim-results-col" aria-live="polite">
+            <div class="sim-kpi-row" id="sim-kpi-row"></div>
+
+            <div class="surface-card surface-white">
+              <div class="sim-card-head">
+                <h3>Non-family bed allocation</h3>
+                <span class="card-meta" id="out-campus-cov">30.0% of all full-time students</span>
               </div>
-              <div class="sim-metric">
-                <span class="sim-label">New Public Beds Required</span>
-                <strong id="out-new-public" class="sim-value">16,806</strong>
-                <span id="out-total-managed" class="sim-sub">83,806 managed beds total</span>
-              </div>
-              <div class="sim-metric">
-                <span class="sim-label">Cohort Avg. Monthly Cost</span>
-                <strong id="out-avg-cost" class="sim-value sim-value--teal">$83.7</strong>
-                <span id="out-cost-delta" class="sim-sub">-$36.8/mo (-9.2 pp of entry pay)</span>
-              </div>
-              <div class="sim-metric">
-                <span class="sim-label">Non-Family Demand Covered</span>
-                <strong id="out-need-cov" class="sim-value">73.1%</strong>
-                <span id="out-annual-save" class="sim-sub">$368 saved per 10-month year</span>
+              <div id="sim-alloc-bar" class="alloc-bar-wrap"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot dot-petrol"></i>Public dorms ($25/mo)</span>
+                <span class="legend-item"><i class="dot dot-teal"></i>Licensed PBSA ($115/mo)</span>
+                <span class="legend-item"><i class="dot dot-ochre"></i>Unmet deficit ($200/mo private)</span>
               </div>
             </div>
 
-            <div class="sim-visual-box">
-              <div class="sim-visual-head">
-                <h3>Allocation of Tashkent's 114,677 Non-Family Full-Time Students</h3>
-                <span class="mono-tag" id="out-campus-cov">29.9% of all full-time students</span>
+            <div class="sim-bottom-split">
+              <div class="surface-card surface-white">
+                <div class="sim-card-head">
+                  <h3>Cohort cost comparison</h3>
+                  <span class="card-meta">Weighted avg.</span>
+                </div>
+                <div id="sim-compare-svg" class="sim-compare-wrap"></div>
               </div>
-              <div id="sim-bar-svg" class="sim-bar-wrap" role="img" aria-label="Simulated student housing allocation bar"></div>
-              <div class="sim-legend">
-                <span><i class="swatch swatch--petrol"></i> Public / PPP Dorms ($25/mo)</span>
-                <span><i class="swatch swatch--teal"></i> Licensed PBSA ($115/mo)</span>
-                <span><i class="swatch swatch--ochre"></i> Unmet Deficit → Private Rent ($200/mo)</span>
-              </div>
-            </div>
 
-            <div class="budget-check-box">
-              <h3>Student Budget Check (<span id="out-budget-echo">$160</span> / month)</h3>
-              <p id="out-budget-summary" class="budget-summary"></p>
-              <div id="out-tier-list" class="tier-grid"></div>
+              <div class="surface-card surface-white">
+                <div class="sim-card-head">
+                  <h3>Budget check</h3>
+                  <span class="card-meta" id="out-budget-echo">$160 / mo</span>
+                </div>
+                <p class="budget-verdict" id="out-budget-verdict"></p>
+                <div class="tier-list" id="out-tier-list"></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="sources" class="sources-band" aria-labelledby="sources-heading">
-      <div class="shell">
-        <div class="sources-header">
+    <!-- Section 3: Policy Takeaways & Limitations -->
+    <section id="takeaways" class="report-section">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <h2 id="sources-heading">Sources, Provenance, and Data Limitations</h2>
-            <p class="section-sub">
-              Every statistic cites an official statistical agency, ministry disclosure, or public real-estate benchmark. Estimates and ranges are tagged explicitly.
-            </p>
-          </div>
-          <div class="filter-bar" role="group" aria-label="Filter sources">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Sources</button>
-            <button type="button" class="filter-btn" data-filter="uz" aria-pressed="false">Uzbekistan</button>
-            <button type="button" class="filter-btn" data-filter="tr" aria-pressed="false">Türkiye</button>
+            <h2>Three KYK policy takeaways for Uzbekistan</h2>
+            <p class="section-sub">Core conclusions mirrored from the 2-page policy brief, grounded in megacity vs. secondary-city dynamics.</p>
           </div>
         </div>
 
-        <div class="limitations-grid">
-          <article class="limit-item">
-            <h3>Open &amp; extramural denominators</h3>
-            <p>
-              Raw enrollment totals distort physical housing need because Eskişehir (Anadolu AÖF, 1.3M+), Istanbul (AUZEF, 205.5k), and Tashkent (sirtqi/kechki tracks) enroll hundreds of thousands of off-campus students. Campus-only estimates isolate physical demand.
-            </p>
+        <div class="takeaways-grid">
+          <article class="takeaway-col">
+            <span class="takeaway-accent" style="background:var(--petrol)"></span>
+            <h3>Pair public dorms with licensed PBSA</h3>
+            <p>Istanbul's 4.9% KYK coverage shows megacity land costs constrain public dorms alone. Scaling private supply in Tashkent requires 10–15 year university occupancy contracts, New Tashkent campus plots, and strict pre-occupancy licensing—preventing evictions like the October 2026 TSTU PPP case.</p>
           </article>
-          <article class="limit-item">
-            <h3>Provincial KYK disclosure ranges</h3>
-            <p>
-              GSB publishes exact national KYK bed totals each year (~996k to 1.00M), whereas city totals for Istanbul (35k–59k range) and Ankara (27.7k district subset vs. 45.3k provincial total) come from separate ministerial briefings and local records.
-            </p>
+          <article class="takeaway-col">
+            <span class="takeaway-accent" style="background:var(--teal)"></span>
+            <h3>Link support to actual living costs</h3>
+            <p>KYK pairs low-cost beds ($15–$24 in 2025–26; ~$19–$31 in 2026–27) with a 245 TRY/day (~$144/mo) meal credit. Tashkent's 1 BHM ($36/mo) rent voucher covers 9.1% of a 1-room flat and misses informal leases. Indexing vouchers to IMRI data and simplifying ijara.soliq.uz registration boosts relief.</p>
           </article>
-          <article class="limit-item">
-            <h3>Rent index &amp; wage comparability</h3>
-            <p>
-              Turkish 1+1 rents multiply Endeksa/BETAM late-2026 city TRY/m² averages by a standard 55 m² flat. Uzbekistan's statutory minimum wage ($112) acts mainly as an administrative floor, so Tashkent's wage ratio uses the $400 entry-level graduate midpoint instead.
-            </p>
+          <article class="takeaway-col">
+            <span class="takeaway-accent" style="background:var(--ochre)"></span>
+            <h3>De-concentrate regional campuses</h3>
+            <p>Tashkent holds 45.6% of Uzbekistan's universities. Eskişehir (26.0% KYK coverage, $241 1+1 rent) proves secondary student hubs keep housing inflation down. Expanding regional campuses and faculty capacity eases both urban rent pressure and overcrowded lecture halls.</p>
           </article>
         </div>
 
-        <div id="sources-list" class="sources-list"></div>
+        <div class="limits-strip">
+          <div class="limit-item">
+            <h4>Open &amp; extramural denominators</h4>
+            <p>Campus-only estimates remove distance cohorts (Anadolu AÖF 1.3M+, Istanbul AUZEF 205.5k, Tashkent sirtqi/kechki) to isolate physical bed demand.</p>
+          </div>
+          <div class="limit-item">
+            <h4>Provincial KYK disclosure ranges</h4>
+            <p>GSB publishes exact national totals (~996k in 2025–26), whereas Istanbul (35k–59k) and Ankara (27.7k subset vs. 45.3k provincial) span separate briefings.</p>
+          </div>
+          <div class="limit-item">
+            <h4>Rent index &amp; wage comparability</h4>
+            <p>Turkish 1+1 rents multiply late-2026 Endeksa/BETAM TRY/m² figures by a 55 m² flat. Tashkent uses the $400 entry graduate midpoint rather than the $112 wage floor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Sources Register -->
+    <section id="sources" class="report-section section-tinted section-last">
+      <div class="container">
+        <div class="sources-head">
+          <div>
+            <h2>Verified sources &amp; provenance</h2>
+            <p class="section-sub" id="sources-count-note">27 official statistical, ministerial, and market benchmarks.</p>
+          </div>
+          <div class="sources-controls">
+            <input type="search" id="sources-search" class="inline-search" placeholder="Filter references..." aria-label="Filter sources">
+            <div class="filter-pills" role="tablist" aria-label="Filter sources by country">
+              <button type="button" role="tab" class="filter-pill is-active" data-src-filter="all" aria-selected="true">All</button>
+              <button type="button" role="tab" class="filter-pill" data-src-filter="uz" aria-selected="false">Uzbekistan</button>
+              <button type="button" role="tab" class="filter-pill" data-src-filter="tr" aria-selected="false">Türkiye</button>
+            </div>
+          </div>
+        </div>
+        <div class="sources-grid" id="sources-list"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div>
-        <p class="footer-title">Student Housing &amp; KYK Policy Explorer</p>
-        <p class="footer-meta">
-          Built by Amirbek Raxmatillayev (Tashkent) · Reproducible Python pipeline (<code>scripts/analyze.py</code>) and static web explorer · December 2026.
-        </p>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img class="author-avatar" src="./assets/author_dither.png" alt="Author avatar" width="24" height="24">
+        <div>
+          <p class="footer-title">Student Housing &amp; KYK Policy Explorer</p>
+          <p class="footer-meta">Amirbek Raxmatillayev · Tashkent · December 2026 · Reproducible Python pipeline</p>
+        </div>
       </div>
       <div class="footer-links">
-        <a href="./data/housing_dataset.json">Dataset (JSON)</a>
-        <a href="./data/sources.md">Methodology (MD)</a>
-        <a href="./Tashkent_Turkiye_Student_Housing_Brief.pdf">2-Page Brief (PDF)</a>
-        <a href="https://github.com/rakhamir95/student-housing-kyk-explorer" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a href="./Tashkent_Turkiye_Student_Housing_Brief.pdf" target="_blank" rel="noopener noreferrer">2-page PDF</a>
+        <a href="./data/housing_dataset.json" target="_blank" rel="noopener noreferrer">Dataset (JSON)</a>
+        <a href="./data/sources.md" target="_blank" rel="noopener noreferrer">Methodology (MD)</a>
+        <a href="https://github.com/rakhamir95/student-housing-kyk-explorer" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <div class="floating-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <script src="./data/dashboard_data.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
